@@ -1,5 +1,9 @@
 local cmp_capabilities = require("cmp_nvim_lsp").default_capabilities()
 
+vim.lsp.config("*", {
+	capabilities = cmp_capabilities,
+})
+
 --[[
 ██╗░░░░░██╗░░░██╗░█████╗░
 ██║░░░░░██║░░░██║██╔══██╗
@@ -70,7 +74,7 @@ vim.api.nvim_create_autocmd("FileType", {
 			capabilities = cmp_capabilities,
 			name = "bashls",
 			cmd = { "bash-language-server", "start" },
-			root_dir = vim.fs.dirname(vim.fs.find({ ".git" }, { upward = true })[1]),
+			root_dir = vim.fs.root(0, { ".git" }),
 		})
 	end,
 })
@@ -231,14 +235,6 @@ end, { desc = "Restart LSP clients for the current buffer" })
 ░╚════╝░╚═════╝░░╚════╝░╚═╝░░╚══╝
 --]]
 
---Enable (broadcasting) snippet capability for completion
-local capabilities = vim.lsp.protocol.make_client_capabilities()
-capabilities.textDocument.completion.completionItem.snippetSupport = true
-
-vim.lsp.config("jsonls", {
-	capabilities = capabilities,
-})
-
 vim.lsp.enable("jsonls")
 
 -- --[[
@@ -324,6 +320,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	callback = function()
 		vim.lsp.start({
 			name = "clangd",
+			capabilities = cmp_capabilities,
 			cmd = {
 				"clangd",
 				"--background-index",
@@ -332,9 +329,7 @@ vim.api.nvim_create_autocmd("FileType", {
 				"--clang-tidy",
 				"--completion-style=detailed",
 			},
-			root_dir = vim.fs.dirname(
-				vim.fs.find({ ".clangd", ".clang-tidy", ".clang-format", "compile_commands.json", "compile_flags.txt", "configure.ac", ".git" }, { upward = true })[1]
-			),
+			root_dir = vim.fs.root(0, { ".clangd", ".clang-tidy", ".clang-format", "compile_commands.json", "compile_flags.txt", "configure.ac", ".git" }),
 		})
 	end,
 })
@@ -351,7 +346,8 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = { "terraform", "hcl", "terraform-vars" },
 	callback = function()
-		local root = vim.fs.root(0, { ".terraform", ".git", "*.tf" })
+		local bufname = vim.api.nvim_buf_get_name(0)
+		local root = vim.fs.root(0, { ".terraform", ".git" }) or (bufname ~= "" and vim.fs.dirname(bufname) or nil)
 
 		vim.lsp.start({
 			name = "terraformls",

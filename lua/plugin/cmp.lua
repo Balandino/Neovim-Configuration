@@ -97,7 +97,7 @@ cmp.setup({
 		{ name = "nvim_lsp" },
 		{ name = "nvim_lsp_document_symbol" },
 		{ name = "nvim_lsp_signature_help" },
-		{ name = "async_path" },
+		{ name = "path" },
 		{ name = "nvim_lua" },
 		{
 			name = "buffer",
@@ -149,7 +149,7 @@ cmp.setup.cmdline({ "/", "?" }, {
 cmp.setup.cmdline(":", {
 	mapping = cmp.mapping.preset.cmdline(),
 	sources = cmp.config.sources({
-		{ name = "async_path" },
+		{ name = "path" },
 	}, {
 		{ name = "cmdline" },
 	}),

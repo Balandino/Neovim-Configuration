@@ -1,0 +1,1 @@
+ERR 2026-11-30T06:49:51.215 ?.38       vim_mktempdir:3361: tempdir root has invalid permissions (40777): /tmp/nvim.mkg

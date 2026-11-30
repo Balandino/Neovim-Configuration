@@ -164,7 +164,7 @@ local plugins = {
 		},
 		config = function()
 			require("plugin.mason-tool-installer")
-			vim.cmd("MasonToolsUpdate")
+			-- vim.cmd("MasonToolsUpdate")
 		end,
 	},
 	{
@@ -200,8 +200,7 @@ local plugins = {
 	},
 	{
 		"windwp/nvim-ts-autotag",
-		event = "InsertEnter",
-		filetype = { "html" },
+		ft = { "html" },
 		config = function()
 			require("nvim-ts-autotag").setup()
 		end,

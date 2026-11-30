@@ -46,7 +46,6 @@ vim.keymap.set({ "n" }, "F", "<cmd>HopLineStartMW<CR>")
 vim.keymap.set({ "n" }, "g;", "<cmd>HopLineMW<CR>")
 vim.keymap.set({ "n" }, ";", "<cmd>HopLineStartMW<CR>")
 vim.keymap.set({ "n" }, "gs", "<cmd>HopLineMW<CR>")
-vim.keymap.set({ "n" }, "<leader>s", "<cmd>HopLineStartMW<CR>")
 
 -------------------------------------------------------------------------------------------------------------------------------
 -- Treewalker
@@ -118,11 +117,6 @@ end)
 -- Live grep in whole project
 vim.keymap.set("n", "<leader>feg", function()
 	require("telescope.builtin").live_grep({ only_sort_text = true })
-end)
-
--- Find functions in whole project
-vim.keymap.set("n", "<leader>fef", function()
-	require("telescope.builtin").lsp_dynamic_workspace_symbols({ symbols = { "function", "method" } })
 end)
 
 vim.keymap.set("n", "<leader>fef", function()

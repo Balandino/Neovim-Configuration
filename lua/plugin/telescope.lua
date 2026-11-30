@@ -1,19 +1,10 @@
-local actions_state = require("telescope.actions.state")
 local actions = require("telescope.actions")
 
-local print_selected_entry = function(prompt_bufnr)
-	local command = "Fe " .. actions_state.get_selected_entry()[1]
-	actions.close(prompt_bufnr)
-	vim.cmd(command)
-end
-
--- local actions = require("telescope.actions")
 require("telescope").setup({
 	defaults = {
 		mappings = {
 			i = {
 				["<C-z>"] = actions.select_vertical, -- Check mappings.lua for additional mappings.  Default of C-v reverts to paste in some terminals
-				["<C-f>"] = print_selected_entry, -- Check mappings.lua for additional mappings.
 			},
 		},
 	},
