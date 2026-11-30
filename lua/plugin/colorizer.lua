@@ -1,9 +1,12 @@
 require("colorizer").setup({
-	"css",
-	"lua",
-	"javascript",
-	"python",
-	html = {
-		mode = "foreground",
+	filetypes = {
+		"css",
+		"lua",
+		"javascript",
+		"python",
+		"go",
+		html = {
+			mode = "foreground",
+		},
 	},
 })
