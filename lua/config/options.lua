@@ -153,6 +153,15 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+-- nginx formatting defaults to 4
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "nginx",
+	callback = function()
+		vim.opt_local.tabstop = 4
+		vim.opt_local.shiftwidth = 4
+	end,
+})
+
 ---@diagnostic disable-next-line: undefined-field
 if vim.loop.os_uname().sysname == "Windows" then
 	print("PowerShell!")
