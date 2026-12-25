@@ -15,7 +15,7 @@ local filetypes = {
 	"html",
 	"css",
 	"csv",
-	"comment",
+	-- "comment",
 	"diff",
 	"latex",
 	"make",
