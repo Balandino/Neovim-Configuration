@@ -55,6 +55,11 @@ vim.keymap.set({ "n", "v" }, "<S-Down>", "<cmd>Treewalker Down<cr>", { silent = 
 vim.keymap.set({ "n", "v" }, "<S-Left>", "<cmd>Treewalker Left<cr>", { silent = true })
 vim.keymap.set({ "n", "v" }, "<S-Right>", "<cmd>Treewalker Right<cr>", { silent = true })
 
+vim.keymap.set({ "n", "v" }, "g<Up>", "<cmd>Treewalker SwapUp<cr>", { silent = true })
+vim.keymap.set({ "n", "v" }, "g<Down>", "<cmd>Treewalker SwapDown<cr>", { silent = true })
+vim.keymap.set({ "n", "v" }, "g<Left>", "<cmd>Treewalker SwapLeft<cr>", { silent = true })
+vim.keymap.set({ "n", "v" }, "g<Right>", "<cmd>Treewalker SwapRight<cr>", { silent = true })
+
 -------------------------------------------------------------------------------------------------------------------------------
 -- Snipe
 -------------------------------------------------------------------------------------------------------------------------------
@@ -71,6 +76,8 @@ end)
 -- Neogen
 -------------------------------------------------------------------------------------------------------------------------------
 vim.keymap.set("n", "<leader>nf", "<cmd>Neogen func<CR>")
+vim.keymap.set("n", "<leader>np", "<cmd>Neogen file<CR>") -- Think p for package
+vim.keymap.set("n", "<leader>ns", "<cmd>Neogen type<CR>") -- Think s for struct
 
 -------------------------------------------------------------------------------------------------------------------------------
 -- Telescope
@@ -329,3 +336,18 @@ vim.keymap.set("n", "<leader>mbc", "<cmd>Neominimap BufDisable<CR>", { desc = "D
 vim.keymap.set("n", "<leader>mf", "<cmd>Neominimap Focus<CR>", { desc = "Focus on minimap" })
 vim.keymap.set("n", "<leader>mu", "<cmd>Neominimap Unfocus<CR>", { desc = "Unfocus minimap" })
 vim.keymap.set("n", "<leader>ms", "<cmd>Neominimap ToggleFocus<CR>", { desc = "Switch focus on minimap" })
+
+-------------------------------------------------------------------------------------------------------------------------------
+-- Refactoring
+-------------------------------------------------------------------------------------------------------------------------------
+vim.keymap.set("n", "<leader>ri", function()
+	return require("refactoring").inline_var()
+end, { desc = "Inline Variable", expr = true })
+
+vim.keymap.set("x", "<leader>ref", function()
+	return require("refactoring").extract_func()
+end, { desc = "Extract Function", expr = true })
+
+vim.keymap.set("x", "<leader>rev", function()
+	return require("refactoring").extract_var()
+end, { desc = "Extract Into Variable", expr = true })

@@ -217,6 +217,10 @@ local plugins = {
 		end,
 	},
 	{
+		"ThePrimeagen/refactoring.nvim",
+		lazy = false,
+	},
+	{
 		"akinsho/toggleterm.nvim",
 		event = "VeryLazy",
 		dependencies = {
