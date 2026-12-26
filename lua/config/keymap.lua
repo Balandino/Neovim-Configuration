@@ -77,7 +77,7 @@ end)
 -------------------------------------------------------------------------------------------------------------------------------
 vim.keymap.set("n", "<leader>nf", "<cmd>Neogen func<CR>")
 vim.keymap.set("n", "<leader>np", "<cmd>Neogen file<CR>") -- Think p for package
-vim.keymap.set("n", "<leader>ns", "<cmd>Neogen type<CR>") -- Think s for struct
+vim.keymap.set("n", "<leader>nt", "<cmd>Neogen type<CR>")
 
 -------------------------------------------------------------------------------------------------------------------------------
 -- Telescope
